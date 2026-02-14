@@ -1,0 +1,31 @@
+@page "{id:int?}"
+@model WebApplication15.Pages.EditUserModel
+@{
+    ViewData["Title"] = "Редактировать пользователя";
+}
+
+<h1>Редактировать пользователя</h1>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+    <a asp-page="Users" class="btn btn-secondary">Вернуться к списку</a>
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="EditedUser.Id" />
+        <div class="mb-3">
+            <label asp-for="EditedUser.Name" class="form-label">Имя</label>
+            <input asp-for="EditedUser.Name" class="form-control" />
+            <span asp-validation-for="EditedUser.Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="EditedUser.Email" class="form-label">Email</label>
+            <input asp-for="EditedUser.Email" class="form-control" type="email" />
+            <span asp-validation-for="EditedUser.Email" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a asp-page="Users" class="btn btn-secondary">Отмена</a>
+    </form>
+}

@@ -1,0 +1,22 @@
+@page
+@model WebApplication15.Pages.CreateUserModel
+@{
+    ViewData["Title"] = "Добавить пользователя";
+}
+
+<h1>Добавить пользователя</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="NewUser.Name" class="form-label">Имя</label>
+        <input asp-for="NewUser.Name" class="form-control" />
+        <span asp-validation-for="NewUser.Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NewUser.Email" class="form-label">Email</label>
+        <input asp-for="NewUser.Email" class="form-control" type="email" />
+        <span asp-validation-for="NewUser.Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Создать</button>
+    <a asp-page="Users" class="btn btn-secondary">Отмена</a>
+</form>
